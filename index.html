@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>God Can Do Without You - 2</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+        />
+        <link rel="stylesheet" href="style.css" />
+        <link rel="stylesheet" href="quiz.css" />
+
+        <style>
+            /* Professional Engaging Spinner */
+            .tab-spinner {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 150px;
+                width: 100%;
+                position: relative;
+            }
+
+            /* Hide the original Font Awesome icon */
+            .tab-spinner i {
+                display: none;
+            }
+
+            /* Main spinner ring */
+            .tab-spinner::before {
+                content: "";
+                position: absolute;
+                width: 60px;
+                height: 60px;
+                border-radius: 50%;
+                border: 3px solid rgba(74, 109, 167, 0.1);
+                border-top: 3px solid #4a6da7;
+                border-right: 3px solid #4a6da7;
+                box-shadow: 0 0 15px rgba(74, 109, 167, 0.1);
+                animation: spinClockwise 1.2s
+                    cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+            }
+
+            .highlight {
+                color: #4a6da7;
+                font-weight: bold;
+                text-decoration: underline;
+            }
+
+            /* Inner spinner ring */
+            .tab-spinner::after {
+                content: "";
+                position: absolute;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                border: 3px solid rgba(74, 109, 167, 0.05);
+                border-bottom: 3px solid #4a6da7;
+                border-left: 3px solid #4a6da7;
+                animation: spinCounterClockwise 1.8s
+                    cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+            }
+
+            /* Create the pulse effect */
+            @keyframes spinClockwise {
+                0% {
+                    transform: rotate(0deg) scale(1);
+                }
+                50% {
+                    transform: rotate(180deg) scale(1.1);
+                    border-top-color: #5b7fbf;
+                    border-right-color: #5b7fbf;
+                    box-shadow: 0 0 20px rgba(74, 109, 167, 0.4);
+                }
+                100% {
+                    transform: rotate(360deg) scale(1);
+                }
+            }
+
+            @keyframes spinCounterClockwise {
+                0% {
+                    transform: rotate(0deg) scale(1);
+                }
+                50% {
+                    transform: rotate(-180deg) scale(1.15);
+                    border-bottom-color: #5b7fbf;
+                    border-left-color: #5b7fbf;
+                }
+                100% {
+                    transform: rotate(-360deg) scale(1);
+                }
+            }
+
+            /* Add a subtle pulsating dot in the center */
+            .tab-spinner .center-dot {
+                position: absolute;
+                width: 12px;
+                height: 12px;
+                background-color: #4a6da7;
+                border-radius: 50%;
+                animation: pulseDot 1.5s ease-in-out infinite;
+            }
+
+            @keyframes pulseDot {
+                0%,
+                100% {
+                    transform: scale(0.7);
+                    opacity: 0.5;
+                }
+                50% {
+                    transform: scale(1);
+                    opacity: 0.8;
+                    box-shadow: 0 0 10px rgba(74, 109, 167, 0.6);
+                }
+            }
+
+            /* Keep your existing fade transition */
+            .tab-content {
+                opacity: 0;
+                transition: opacity 0.3s ease-in-out;
+            }
+
+            .tab-content.active {
+                opacity: 1;
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Loading Screen -->
+        <div class="loader-container">
+            <div class="loader-logo">
+                <img src="./logo.png" alt="Sunday School Logo" />
+                <div class="pulse"></div>
+            </div>
+            <div class="ministry-name">Life Gate Ministries Worldwide</div>
+            <div class="loader-text">Loading Sunday School Lesson</div>
+            <div class="progress-container">
+                <div class="progress-bar"></div>
+            </div>
+        </div>
+
+        <div class="inner-logo-container">
+            <img src="./logo.png" alt="Sunday School Logo" class="logo" />
+        </div>
+
+        <button
+            class="theme-toggle"
+            onclick="toggleTheme()"
+            aria-label="Toggle theme"
+            style="z-index: 99999"
+        >
+            <i class="fas fa-moon"></i>
+        </button>
+
+        <div class="container">
+            <h1><b>SUNDAY SCHOOL LESSON</b></h1>
+            <h2>
+                <b>DATE: <span>AUGUST 24, 2025</span></b>
+            </h2>
+            <h2>
+                <b>GOD CAN DO WITHOUT YOU (PART 2)</b>
+            </h2>
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="lessonProgress"></div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab('intro')">
+                    Introduction
+                </button>
+                <button class="tab-btn" onclick="openTab('lesson')">
+                    Lesson
+                </button>
+
+                <button class="tab-btn" onclick="openTab('conclusion')">
+                    Conclusion
+                </button>
+                <button class="tab-btn" onclick="openTab('application')">
+                    Application
+                </button>
+
+                <button class="tab-btn" onclick="openTab('quiz')">Quiz</button>
+                <button class="tab-btn" onclick="openTab('prayer')">
+                    Prayer Points
+                </button>
+            </div>
+
+            <div id="tab-spinner" class="tab-spinner" style="display: none">
+                <i class="fas fa-spinner fa-spin"></i>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="intro" class="tab-content active">
+                <div class="memory-verse">
+                    <h1><b>🧠📝 Memory Verse</b></h1>
+                    <blockquote>
+                        <b>
+                            But seek ye first the kingdom of God, and his
+                            righteousness; and all these things shall be added
+                            unto you - Matt 6:33
+                        </b>
+
+                        <br />
+                        <button
+                            onclick="showBibleVersions('Matthew 6:33')"
+                            class="verse-btn btn-sm"
+                        >
+                            📖 Read Other Versions
+                        </button>
+                    </blockquote>
+                </div>
+                <h2><b>Text: Matthew 3:7-10 📚</b></h2>
+                <blockquote>
+                    <button
+                        onclick="showBibleVersions('Matthew 3:7-10')"
+                        class="verse-btn btn-sm"
+                    >
+                        📖 Read Matthew 3:7-10
+                    </button>
+                </blockquote>
+
+                <h2><b>INTRODUCTION</b> 🧠✨📖</h2>
+                <p>
+                    In our previous lesson we were made to understand that God
+                    can do without any man. Since we are not indispensable, what
+                    manner of man ought we to be? We should be subject to God's
+                    will, programme and purpose rather than living in opposition
+                    and incur God’s wrath.
+                </p>
+
+                <div class="aims-objectives">
+                    <h3><b>AIMS AND OBJECTIVES</b> 🎯📖💡</h3>
+                    <p>
+                        <strong>AIMS:</strong> To redress the minds of God's
+                        people and eradicate falsehood.
+                    </p>
+
+                    <p>
+                        <strong>OBJECTIVES:</strong>
+                        To put men in their right position where they can
+                        benefit from God from whom blessing and peace comes to
+                        those that are due.
+                    </p>
+                </div>
+            </div>
+
+            <div id="lesson" class="tab-content">
+                <h2><b>Text Review/Lesson 📚✨</b></h2>
+                <div class="main-text">
+                    <h3><b>Text: Matthew 3:7-10 📖</b></h3>
+                    <blockquote>
+                        <button
+                            onclick="showBibleVersions('Matthew 3:7-10')"
+                            class="verse-btn btn-sm"
+                        >
+                            📖 Read Matthew 3:7-10
+                        </button>
+                    </blockquote>
+                </div>
+
+                <div class="lesson-section">
+                    <h3><b>Text Review/Lesson 🧠💡</b></h3>
+                    <p><span>🌱🌷🌼🌿🌻🌺🍀🌳🌴🪴🏡🐝🐞</span> <br /></p>
+
+                    <p>
+                        It is obvious that the farmer who planted the tree is
+                        able to destroy some or all if he so desires in the
+                        event of unproductivity. We are the planting of God and
+                        He has so done with an expectation. Should we fail to
+                        deliver as expected, we would be a nuisance, ripe for
+                        destruction. Let us consider <b>verse 10</b> of the
+                        text.
+                        <br />
+                        <button
+                            onclick="showBibleVersions('Matthew 3:10')"
+                            class="verse-btn btn-sm"
+                        >
+                            Matthew 3:10
+                        </button>
+                    </p>
+
+                    <ol>
+                        <li>
+                            <h3><b>Judgement Awaits the Careless:</b></h3>
+                            <p>
+                                Those who think God has to beg them or loose
+                                them shall face severe judgement.
+                            </p>
+                            <ol type="A">
+                                <li>
+                                    The Axe represents a tool of judgement in
+                                    this scripture. It represents things that
+                                    are capable of cutting or squeezing life out
+                                    of a man, e.g. sickness, poverty, death,
+                                    oppression, demons and agents of darkness,
+                                    etc.
+                                </li>
+                                <li>
+                                    The root represents the foundation, the
+                                    stand point and the base of a man. It also
+                                    speaks of the pride of the man which God is
+                                    willing to destroy. The root also represents
+                                    man's heart where the issues of his life
+                                    comes. Prov. 4:23; 14:30; 16:9. The physical
+                                    heart may be cut out or denied of lively
+                                    proceed which will result in lack if
+                                    reasoning power (foolishness). That is why
+                                    most unbelievers are foolish in ideas and
+                                    thoughts.
+                                </li>
+                                
+                            </ol>
+                            <button
+                                    onclick="showBibleVersions('Proverbs 4:23')"
+                                    class="verse-btn btn-sm"
+                                >
+                                    Proverbs 4:23
+                                </button>
+                                <button
+                                    onclick="showBibleVersions('Proverbs 14:30')"
+                                    class="verse-btn btn-sm"
+                                >
+                                    Proverbs 14:30
+                                </button>
+                                <button
+                                    onclick="showBibleVersions('Proverbs 16:9')"
+                                    class="verse-btn btn-sm"
+                                >
+                                    Proverbs 16:9
+                                </button>
+                        </li>
+                        <li>
+                            <h3><b>You are God’s Planting</b></h3>
+                            <p>
+                                No tree planted itself and so did not man create
+                                himself. The most important thing is that you
+                                are created to be productive for God - Rev.
+                                4:11. If this purpose is denied by you, you will
+                                reap unexpected ugly events in your life. Please
+                                grow, increase and be fruitful for God.
+                            </p>
+                            <button
+                                onclick="showBibleVersions('Revelation 4:11')"
+                                class="verse-btn btn-sm"
+                            >
+                                Revelation 4:11
+                            </button>
+                        </li>
+                        <li>
+                            <h3><b>The Risk of Being Cut Off</b></h3>
+                            <p>Only the people that bear Good fruit for God will be spared. Those
+                                who don't bear good fruit and those who bear bad fruits will be cut off.
+                                They won't have access to God. Men will also deny them of what they want. No substance, 
+                                no regard will apply as in the world.
+                            </p>
+                        </li>
+                        <li>
+                            <h3><b>Casting Into Fire</b></h3>
+                            <p>Fire torments and it represents different kind of harsh conditions that shall come upon the negligent. 
+                            God will expose you to molestation of different forces. See verse 1, Samuel 16:14, Jn. 15:16
+                            </p>
+                            <button
+                            onclick="showBibleVersions('Matthew 3:1')"
+                            class="verse-btn btn-sm"
+                        >
+                            Matthew 3:1
+                        </button>
+                            <button
+                            onclick="showBibleVersions('1 Samuel 16:14')"
+                            class="verse-btn btn-sm"
+                        >
+                            1 Samuel 16:14
+                        </button>
+                        </button>
+                            <button
+                            onclick="showBibleVersions('John 15:16')"
+                            class="verse-btn btn-sm"
+                        >
+                        John 15:16
+                        </button>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <div id="conclusion" class="tab-content">
+                <h2>Conclusion 📜</h2>
+                <p>
+                    Make every effort to draw closer to God by the day and be yielded to him that you may
+                    fulfill your place in the world. God loves you and desire to make you but He won't force you.
+                    Surrender now and be blessed - John 3:16.
+                </p>
+                <button
+                    onclick="showBibleVersions('John 3:16')"
+                    class="verse-btn btn-sm"
+                >
+                    John 3:16
+                </button>
+            </div>
+
+            <div id="application" class="tab-content">
+                <h2>Personal Application 🧠🙏</h2>
+                <div class="reflection-section">
+                    <div class="interactive-cards">
+                        <!-- Understanding Check -->
+                        <div class="reflection-card">
+                            <h3>Understanding My Place Before God 🙇‍♂️✨</h3>
+                            <p>
+                                On a scale of 1 to 10, how much do you now
+                                understand that God does not depend on you, but
+                                you are privileged to be associated with Him?
+                                (Galatians 6:3; Matthew 3:9)
+                            </p>
+                            <div class="rating-container">
+                                <input
+                                    type="range"
+                                    min="1"
+                                    max="10"
+                                    value="5"
+                                    class="love-slider"
+                                    id="dependencyRating"
+                                />
+                                <span class="rating-value">5/10</span>
+                            </div>
+                            <div class="rating-feedback"></div>
+                        </div>
+
+                        <!-- Action Plan -->
+                        <div class="reflection-card">
+                            <h3>Action Steps to Walk in Humility 🙏🌿</h3>
+                            <div class="action-items">
+                                <div class="action-item">
+                                    <input type="checkbox" id="action1" />
+                                    <label for="action1">
+                                        Daily remind myself that serving God is
+                                        my privilege, not His need 🙇‍♀️
+                                    </label>
+                                </div>
+                                <div class="action-item">
+                                    <input type="checkbox" id="action2" />
+                                    <label for="action2">
+                                        Guard against pride and self-importance
+                                        (Gal. 6:3) ⚠️
+                                    </label>
+                                </div>
+                                <div class="action-item">
+                                    <input type="checkbox" id="action3" />
+                                    <label for="action3">
+                                        Be faithful with what God has entrusted
+                                        me with, knowing others can replace me
+                                        if I fail 📖
+                                    </label>
+                                </div>
+                                <div class="action-item">
+                                    <input type="checkbox" id="action4" />
+                                    <label for="action4">
+                                        Encourage others to see themselves as
+                                        vessels of God’s grace, not as
+                                        indispensable 🚶‍♂️✨
+                                    </label>
+                                </div>
+                                <button class="add-action-btn">
+                                    Add Personal Action
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reflection Journal -->
+                    <div class="reflection-journal">
+                        <h3>Reflection Journal ✍️📖</h3>
+                        <div class="journal-prompts">
+                            <div class="prompt active">
+                                <p>
+                                    What lesson stood out most to you about God
+                                    not depending on man but graciously choosing
+                                    to use us? (John 15:16)
+                                </p>
+                                <textarea
+                                    class="reflection-input"
+                                    placeholder="Write your thoughts here..."
+                                ></textarea>
+                            </div>
+                            <div class="prompt">
+                                <p>
+                                    Can you recall a time when pride or
+                                    self-importance made you feel
+                                    “indispensable” to God’s work? What did you
+                                    learn from that?
+                                </p>
+                                <textarea
+                                    class="reflection-input"
+                                    placeholder="Reflect on your experience and growth..."
+                                ></textarea>
+                            </div>
+                            <div class="prompt">
+                                <p>
+                                    What one step will you take this week to
+                                    humble yourself and remain faithful in
+                                    serving God without self-glory?
+                                </p>
+                                <textarea
+                                    class="reflection-input"
+                                    placeholder="Be specific with your plan..."
+                                ></textarea>
+                            </div>
+                            <div class="prompt-nav">
+                                <button class="prev-prompt" disabled>
+                                    <i class="fas fa-arrow-left"></i>
+                                </button>
+                                <span class="prompt-counter">1/3</span>
+                                <button class="next-prompt">
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Commitment Section -->
+                    <div class="commitment-section">
+                        <h3>Personal Commitment 📜🖊️</h3>
+                        <p>Based on today’s lesson, I commit to:</p>
+                        <input
+                            type="text"
+                            class="commitment-input"
+                            placeholder="e.g., Walking humbly before God, avoiding pride, and being faithful in His service..."
+                        />
+                        <button class="save-commitment">Make Commitment</button>
+                        <div class="saved-commitments">
+                            <h4>My Commitments 📂💬</h4>
+                            <ul class="commitment-list"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary -->
+                <div class="application-summary" style="margin-top: 2rem">
+                    <h3>Summary & Challenge</h3>
+                    <p>
+                        Today’s lesson reminds us that God is not dependent on
+                        us—we are the ones privileged to be called and used by
+                        Him. Pride makes a man think he is indispensable, but
+                        God can raise others, even stones, in his place. Stay
+                        faithful, humble, and loyal to God.
+                    </p>
+                    <ul>
+                        <li>Pray daily for humility and faithfulness.</li>
+                        <li>Encourage a friend to serve God with humility.</li>
+                        <li>
+                            Share one truth from this lesson with someone this
+                            week.
+                        </li>
+                    </ul>
+                    <p>
+                        <b>Memory Verse:</b> “For if a man think himself to be
+                        something, when he is nothing, he deceiveth himself.” –
+                        <i>Galatians 6:3</i>
+                    </p>
+                </div>
+            </div>
+
+            <link rel="stylesheet" href="theme.css" />
+            <div id="quiz" class="tab-content">
+                <div class="quiz-container">
+                    <h3>Speed Quiz Challenge 🎯</h3>
+                    <div class="speed-quiz-container">
+                        <div class="quiz-stats">
+                            <div class="timer">
+                                ⏱️ Time: <span id="timer">50</span>s
+                            </div>
+                            <div class="score">
+                                Score: <span id="speed-score">0</span>
+                            </div>
+                        </div>
+                        <div id="question-container" class="question-display">
+                            <h4 style="color: green">Get Ready!</h4>
+                            <p style="color: green">
+                                Answer quickly for bonus points!
+                            </p>
+                        </div>
+
+                        <div class="answer-buttons">
+                            <button class="speed-btn" onclick="checkAnswer(0)">
+                                A
+                            </button>
+                            <button class="speed-btn" onclick="checkAnswer(1)">
+                                B
+                            </button>
+                            <button class="speed-btn" onclick="checkAnswer(2)">
+                                C
+                            </button>
+                            <button class="speed-btn" onclick="checkAnswer(3)">
+                                D
+                            </button>
+                        </div>
+
+                        <div class="controls">
+                            <button
+                                onclick="startSpeedQuiz()"
+                                class="start-btn"
+                            >
+                                Start Quiz
+                            </button>
+                            <button
+                                onclick="resetSpeedQuiz()"
+                                class="reset-btn"
+                            >
+                                Reset
+                            </button>
+                        </div>
+
+                        <div id="feedback" class="feedback"></div>
+                    </div>
+                </div>
+
+                <style>
+                    .quiz-container {
+                        padding: 15px;
+                        max-width: 100%;
+                    }
+
+                    .quiz-stats {
+                        display: flex;
+                        justify-content: space-between;
+                        flex-wrap: wrap;
+                        gap: 10px;
+                        margin-bottom: 15px;
+                        font-size: 16px;
+                    }
+
+                    .question-display {
+                        margin: 15px 0;
+                        padding: 10px;
+                        border-radius: 8px;
+                        background: #f5f5f5;
+                        word-wrap: break-word;
+                    }
+
+                    .answer-buttons {
+                        display: grid;
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 10px;
+                        margin: 15px 0;
+                    }
+
+                    .speed-btn {
+                        padding: 12px;
+                        font-size: 16px;
+                        border-radius: 8px;
+                        border: 2px solid #4a6da7;
+                        /* background: white; */
+                        min-height: 44px;
+                        touch-action: manipulation;
+                    }
+
+                    .controls {
+                        display: flex;
+                        gap: 10px;
+                        flex-wrap: wrap;
+                        justify-content: center;
+                    }
+
+                    .start-btn,
+                    .reset-btn {
+                        padding: 12px 24px;
+                        font-size: 16px;
+                        border-radius: 8px;
+                        min-width: 120px;
+                        touch-action: manipulation;
+                    }
+
+                    .badge {
+                        padding: 8px 16px;
+                        margin: 10px 0;
+                        width: 100%;
+                        text-align: center;
+                        font-size: 14px;
+                    }
+
+                    .performance-chart-container {
+                        width: 100%;
+                        max-width: 100%;
+                        overflow-x: auto;
+                        margin-top: 15px;
+                    }
+
+                    @media (max-width: 480px) {
+                        .quiz-stats {
+                            font-size: 14px;
+                        }
+
+                        .speed-btn {
+                            padding: 10px;
+                            font-size: 14px;
+                        }
+
+                        .start-btn,
+                        .reset-btn {
+                            padding: 10px 20px;
+                            font-size: 14px;
+                            min-width: 100px;
+                        }
+                    }
+                </style>
+
+                <!-- Rest of your quiz JavaScript code remains the same -->
+                <script>
+                    const speedQuestions = [
+                        {
+                            q: "According to Galatians 6:3, what happens when a man thinks himself to be something when he is nothing?",
+                            a: [
+                                "He deceives himself",
+                                "He becomes wise",
+                                "He prospers in all his ways",
+                                "He receives honor from God",
+                            ],
+                            correct: 0, // A
+                            match: 0,
+                        },
+                        {
+                            q: "What did John the Baptist rebuke the Jews for in Matthew 3:6-10?",
+                            a: [
+                                "Trusting in their heritage instead of producing good fruits",
+                                "Offering sacrifices continually",
+                                "Building altars without wisdom",
+                                "Refusing to pay temple taxes",
+                            ],
+                            correct: 0, // A
+                            match: 0,
+                        },
+                        {
+                            q: "What does John 15:16 remind us about our calling?",
+                            a: [
+                                "We chose God by our own strength",
+                                "God chose and appointed us to bear lasting fruit",
+                                "Only prophets are chosen by God",
+                                "Our wealth determines our calling",
+                            ],
+                            correct: 1, // B
+                            match: 1,
+                        },
+                        {
+                            q: "According to the lesson, what should not make us feel indispensable before God?",
+                            a: [
+                                "Our qualifications, intelligence, or wealth",
+                                "Our humility and obedience",
+                                "Our faith in Christ",
+                                "Our repentance",
+                            ],
+                            correct: 0, // A
+                            match: 0,
+                        },
+                        {
+                            q: "What did John the Baptist mean when he said God could raise children to Abraham from stones?",
+                            a: [
+                                "God can create people from nothing if He chooses",
+                                "God prefers stones to men",
+                                "Abraham worshipped stones",
+                                "God commanded Israel to worship stones",
+                            ],
+                            correct: 0, // A
+                            match: 0,
+                        },
+                        {
+                            q: "What truth do Acts 4:13-14 and Matthew 11:25 highlight?",
+                            a: [
+                                "God only uses the highly educated",
+                                "God chooses the base and insignificant to confound the wise",
+                                "God ignores the unlearned",
+                                "God does not call anyone without titles",
+                            ],
+                            correct: 1, // B
+                            match: 1,
+                        },
+                        {
+                            q: "What attitude should believers maintain when serving God?",
+                            a: [
+                                "Pride in their works",
+                                "Humility and faithfulness, knowing it’s a privilege",
+                                "Confidence in their abilities",
+                                "Comparison with others’ service",
+                            ],
+                            correct: 1, // B
+                            match: 1,
+                        },
+                        {
+                            q: "What does Proverbs 23:7 teach about the mind?",
+                            a: [
+                                "As a man thinks in his heart, so is he",
+                                "The mind cannot affect one’s life",
+                                "Only actions define a man",
+                                "Thinking too much is sinful",
+                            ],
+                            correct: 0, // A
+                            match: 0,
+                        },
+                        {
+                            q: "According to Galatians 6:9, what should believers not do?",
+                            a: [
+                                "Stop giving sacrifices",
+                                "Be weary in well doing",
+                                "Complain when serving",
+                                "Reject wisdom",
+                            ],
+                            correct: 1, // B
+                            match: 1,
+                        },
+                        {
+                            q: "What is the central lesson from this study?",
+                            a: [
+                                "God is not dependent on man, but we are privileged to be used by Him",
+                                "Man is indispensable to God’s plan",
+                                "We serve God to make Him God",
+                                "Only the rich can serve God effectively",
+                            ],
+                            correct: 0, // A
+                            match: 0,
+                        },
+                    ];
+
+                    let currentQuestion = 0;
+                    let timeLeft = 50;
+                    let timer;
+                    let score = 0;
+                    let isQuizActive = false;
+                    let questionResults = [];
+
+                    // ... other functions stay the same until endQuiz() ...
+                    function getPerformanceBadge(score) {
+                        // Changed to use score instead of percentage
+                        if (score >= 150) {
+                            return `<div class="badge gold">
+                                    <i class="fas fa-crown"></i>
+                                    <span>Grand Master of Tithing</span>
+                                </div>`;
+                        } else if (score >= 100) {
+                            return `<div class="badge silver">
+                                    <i class="fas fa-star"></i>
+                                    <span>Tithing Expert</span>
+                                </div>`;
+                        } else if (score >= 50) {
+                            return `<div class="badge bronze">
+                                    <i class="fas fa-award"></i>
+                                    <span>Tithing Scholar</span>
+                                </div>`;
+                        } else if (score >= 30) {
+                            return `<div class="badge beginner">
+                                    <i class="fas fa-seedling"></i>
+                                    <span>Tithing Student</span>
+                                </div>`;
+                        }
+                        return `<div class="badge beginner">
+                                <i class="fas fa-child"></i>
+                                <span>Tithing Beginner</span>
+                            </div>`;
+                    }
+
+                    function startSpeedQuiz() {
+                        if (isQuizActive) return;
+                        isQuizActive = true;
+                        score = 0;
+                        timeLeft = 100;
+                        currentQuestion = 0;
+                        questionResults = [];
+                        document.getElementById("speed-score").textContent =
+                            score;
+                        showQuestion();
+                        startTimer();
+                    }
+
+                    function showQuestion() {
+                        if (currentQuestion >= speedQuestions.length) {
+                            endQuiz();
+                            return;
+                        }
+                        const q = speedQuestions[currentQuestion];
+                        document.getElementById(
+                            "question-container"
+                        ).innerHTML = `
+                                <h4>Question ${currentQuestion + 1} of ${
+                            speedQuestions.length
+                        }:</h4>
+                                <p>${q.q}</p>
+                            `;
+                        document
+                            .querySelectorAll(".speed-btn")
+                            .forEach((btn, i) => {
+                                btn.textContent = q.a[i];
+                            });
+                    }
+
+                    function checkAnswer(choice) {
+                        if (!isQuizActive) return;
+                        const correct =
+                            speedQuestions[currentQuestion].correct === choice;
+                        const timebonus = Math.floor(timeLeft / 10);
+                        const pointsEarned = correct ? 10 + timebonus : 0;
+
+                        questionResults.push({
+                            question: currentQuestion + 1,
+                            correct: correct,
+                            points: pointsEarned,
+                            timeBonus: timebonus,
+                            match: speedQuestions[currentQuestion].match,
+                        });
+
+                        if (correct) {
+                            score += pointsEarned;
+                        }
+
+                        const feedback = document.getElementById("feedback");
+                        feedback.textContent = correct
+                            ? `Correct! +${pointsEarned} points`
+                            : "Wrong! Try the next question";
+                        feedback.className = `feedback ${
+                            correct ? "correct" : "wrong"
+                        }`;
+
+                        document.getElementById("speed-score").textContent =
+                            score;
+                        currentQuestion++;
+                        setTimeout(() => {
+                            feedback.textContent = "";
+                            showQuestion();
+                        }, 1000);
+                    }
+
+                    function startTimer() {
+                        timer = setInterval(() => {
+                            timeLeft--;
+                            document.getElementById("timer").textContent =
+                                timeLeft;
+                            if (timeLeft <= 0) endQuiz();
+                        }, 1000);
+                    }
+
+                    function createPerformanceChart() {
+                        const ctx = document.createElement("canvas");
+                        ctx.id = "performanceChart";
+                        ctx.style.marginTop = "20px";
+                        // Set minimum height for mobile
+                        ctx.style.minHeight = "300px"; // Added minimum height
+
+                        const labels = questionResults.map(
+                            (r) => `Q${r.question}`
+                        );
+                        const pointsData = questionResults.map((r) => r.points);
+                        const backgroundColors = questionResults.map(
+                            (r) =>
+                                r.correct
+                                    ? "rgba(75, 192, 192, 0.6)"
+                                    : "rgba(255, 0, 0, 0.6)" // Changed to pure red
+                        );
+                        const borderColors = questionResults.map(
+                            (r) =>
+                                r.correct
+                                    ? "rgba(75, 192, 192, 1)"
+                                    : "rgba(255, 0, 0, 1)" // Changed to pure red
+                        );
+
+                        new Chart(ctx, {
+                            type: "bar",
+                            data: {
+                                labels: labels,
+                                datasets: [
+                                    {
+                                        label: "Points per Question",
+                                        data: pointsData,
+                                        backgroundColor: backgroundColors,
+                                        borderColor: borderColors,
+                                        borderWidth: 1,
+                                    },
+                                ],
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: false,
+                                aspectRatio: 1,
+                                scales: {
+                                    y: {
+                                        beginAtZero: true,
+                                        title: {
+                                            display: true,
+                                            text: "Points",
+                                        },
+                                    },
+                                    x: {
+                                        title: {
+                                            display: true,
+                                            text: "Questions",
+                                        },
+                                    },
+                                },
+                                plugins: {
+                                    title: {
+                                        display: true,
+                                        text: "Performance Breakdown",
+                                    },
+                                    legend: {
+                                        display: false,
+                                    },
+                                },
+                            },
+                        });
+                        return ctx;
+                    }
+
+                    function endQuiz() {
+                        isQuizActive = false;
+                        clearInterval(timer);
+                        const questionsAttempted = currentQuestion;
+                        const correctAnswers = questionResults.filter(
+                            (r) => r.correct
+                        ).length;
+                        const scorePercentage = Math.round(
+                            (correctAnswers / speedQuestions.length) * 100
+                        );
+
+                        const container =
+                            document.getElementById("question-container");
+                        container.innerHTML = `
+                            <h4>Quiz Complete!</h4>
+                            ${getPerformanceBadge(score)}
+                            <p>Questions Attempted: ${questionsAttempted} of ${
+                            speedQuestions.length
+                        }</p>
+                            <p>Final Score: ${score} points</p>
+                            <p>Performance: ${scorePercentage}%</p>
+                            <p>Time Remaining: ${timeLeft}s</p>
+                            <p>${getScoreMessage(score)}</p>
+                            
+                            <div class="share-buttons">
+                                <button onclick="shareToWhatsApp()" class="share-btn whatsapp">
+                                    <i class="fab fa-whatsapp"></i> Share to WhatsApp
+                                </button>
+                                <button onclick="shareToFacebook()" class="share-btn facebook">
+                                    <i class="fab fa-facebook"></i> Share to Facebook
+                                </button>
+                            </div>
+
+                            <div class="performance-chart-container"></div>
+                        `;
+
+                        container
+                            .querySelector(".performance-chart-container")
+                            .appendChild(createPerformanceChart());
+
+                        // Add styles for share buttons
+                        const style = document.createElement("style");
+                        style.textContent = `
+                            .share-buttons {
+                                display: flex;
+                                gap: 10px;
+                                margin: 15px 0;
+                                justify-content: center;
+                            }
+                            .share-btn {
+                                padding: 10px 20px;
+                                border: none;
+                                border-radius: 5px;
+                                cursor: pointer;
+                                display: flex;
+                                align-items: center;
+                                gap: 8px;
+                                color: white;
+                                font-size: 14px;
+                            }
+                            .whatsapp {
+                                background-color: #25D366;
+                            }
+                            .facebook {
+                                background-color: #1877F2;
+                            }
+                        `;
+                        document.head.appendChild(style);
+                    }
+
+                    function shareToWhatsApp() {
+                        const text = `🎯 Bible Quiz Result!\n
+                📊 My Score: ${score} points\n
+                ⭐ Performance: ${Math.round(
+                    (questionResults.filter((r) => r.correct).length /
+                        speedQuestions.length) *
+                        100
+                )}%\n
+                🎮 Try the quiz yourself at: ${window.location.href}`;
+
+                        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(
+                            text
+                        )}`;
+                        window.open(whatsappUrl, "_blank");
+                    }
+
+                    function shareToFacebook() {
+                        const text = `I scored ${score} points in the Bible Quiz! Can you beat my score?`;
+                        const fbUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                            window.location.href
+                        )}&quote=${encodeURIComponent(text)}`;
+                        window.open(fbUrl, "_blank", "width=600,height=400");
+                    }
+
+                    // ... (keep remaining functions the same) ...
+                    function getScoreMessage(score) {
+                        if (score >= 150) {
+                            return "Outstanding! You have excellent knowledge of tithing principles!";
+                        } else if (score >= 100) {
+                            return "Great work! You understand tithing concepts well!";
+                        } else if (score >= 50) {
+                            return "Good effort! Keep studying to improve your understanding.";
+                        } else if (score >= 30) {
+                            return "Keep learning! Review the lesson materials for better understanding.";
+                        }
+                        return "Don't give up! Review the lesson and try again.";
+                    }
+
+                    function resetSpeedQuiz() {
+                        isQuizActive = false;
+                        clearInterval(timer);
+                        score = 0;
+                        timeLeft = 100;
+                        currentQuestion = 0;
+                        questionResults = [];
+                        document.getElementById("speed-score").textContent =
+                            "0";
+                        document.getElementById("timer").textContent = "100";
+                        document.getElementById("feedback").textContent = "";
+                        document.getElementById(
+                            "question-container"
+                        ).innerHTML = `
+                                <h4 style="color:green">Get Ready!</h4>
+                                <p style="color:green">Answer quickly for bonus points!</p>
+                            `;
+                    }
+
+                    // Initialize quiz on page load
+                    document.addEventListener("DOMContentLoaded", () => {
+                        resetSpeedQuiz();
+                    });
+                </script>
+            </div>
+
+            <link rel="stylesheet" href="prayer.css" />
+
+            <div id="prayer" class="tab-content">
+                <h2>
+                    Prayer Points – Breaking Delay & Moving into Divine
+                    Acceleration
+                </h2>
+                <div class="prayer-section">
+                    <div class="prayer-points">
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Lord, I repent of every disobedience and
+                                unbelief that has caused delays in my life. Have
+                                mercy on me and realign me with Your purpose.
+                            </div>
+                        </div>
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Every satanic chain of delay holding me down,
+                                break by the fire of the Holy Ghost, in Jesus’
+                                name.
+                            </div>
+                        </div>
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Father, release divine acceleration into my
+                                life. Let me recover lost years and
+                                opportunities according to Joel 2:25.
+                            </div>
+                        </div>
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Holy Spirit, disconnect me from wrong
+                                associations, habits, and patterns that fuel
+                                stagnation. Connect me to destiny helpers and
+                                timely opportunities.
+                            </div>
+                        </div>
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                Lord, align me with Your perfect will. Let my
+                                steps be ordered into favor, breakthroughs, and
+                                divine appointments.
+                            </div>
+                        </div>
+                        <div class="prayer-item">
+                            <div class="prayer-text">
+                                I decree and declare: I shall not be delayed
+                                anymore! My life moves forward by the power of
+                                God, in Jesus’ name. Amen.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart.js -->
+            <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+            <script>
+                // Initialize Chart
+                const ctx = document
+                    .getElementById("tithingChart")
+                    .getContext("2d");
+                const tithingChart = new Chart(ctx, {
+                    type: "bar",
+                    data: {
+                        labels: ["Week 1", "Week 2", "Week 3", "Week 4"],
+                        datasets: [
+                            {
+                                label: "Tithe Given",
+                                data: [0, 0, 0, 0],
+                                backgroundColor: "#4a6da7",
+                                borderColor: "#4a6da7",
+                                borderWidth: 1,
+                            },
+                        ],
+                    },
+                    options: {
+                        responsive: true,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 1,
+                            },
+                        },
+                    },
+                });
+
+                // Update chart when checkboxes are clicked
+                function updateChart() {
+                    const weeks = ["week1", "week2", "week3", "week4"];
+                    const newData = weeks.map((id) =>
+                        document.getElementById(id).checked ? 1 : 0
+                    );
+                    tithingChart.data.datasets[0].data = newData;
+                    tithingChart.update();
+                }
+
+                // Update progress bar
+                function updateProgress() {
+                    const total = 7; // 4 weeks + 3 verses
+                    const checked = document.querySelectorAll(
+                        '#assignment input[type="checkbox"]:checked'
+                    ).length;
+                    const percent = (checked / total) * 100;
+
+                    document.getElementById("assignmentProgress").style.width =
+                        percent + "%";
+                    document.getElementById("progressText").textContent =
+                        Math.round(percent) + "% Complete";
+
+                    updateChart();
+                }
+
+                // Save reflection
+                function saveReflection() {
+                    const reflection =
+                        document.getElementById("reflectionText").value;
+                    localStorage.setItem("tithingReflection", reflection);
+                    alert("Reflection saved!");
+                }
+
+                // Load reflection on page load
+                document.addEventListener("DOMContentLoaded", () => {
+                    const saved = localStorage.getItem("tithingReflection");
+                    if (saved) {
+                        document.getElementById("reflectionText").value = saved;
+                    }
+                });
+            </script>
+
+            <!-- Add this modal for Bible versions -->
+            <div id="verse-modal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 id="verse-reference"></h2>
+                    <div class="version-tab">
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('KJV')"
+                        >
+                            KJV
+                        </button>
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('NKJV')"
+                        >
+                            NKJV
+                        </button>
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('NIV')"
+                        >
+                            NIV
+                        </button>
+                        <!-- <button
+                            class="version-btn"
+                            onclick="showVersion('NIV')"
+                        >
+                            NIV
+                        </button> -->
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('ESV')"
+                        >
+                            ESV
+                        </button>
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('AMP')"
+                        >
+                            AMP
+                        </button>
+                        <button
+                            class="version-btn"
+                            onclick="showVersion('NLT')"
+                        >
+                            NLT
+                        </button>
+                    </div>
+                    <div id="verse-text"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Replace your existing font controls with this -->
+        <div class="font-controls">
+            <button
+                onclick="adjustFontSize(-1)"
+                aria-label="Decrease font size"
+            >
+                <i class="fas fa-minus"></i>
+            </button>
+            <span class="font-size">16px</span>
+            <button onclick="adjustFontSize(1)" aria-label="Increase font size">
+                <i class="fas fa-plus"></i>
+            </button>
+            <select
+                class="font-family-select"
+                onchange="changeFont(this.value)"
+            >
+                <option value="'Segoe UI', sans-serif">Default</option>
+                <option value="Arial, sans-serif">Arial</option>
+                <option value="Georgia, serif">Georgia</option>
+                <option value="'Times New Roman', serif">
+                    Times New Roman
+                </option>
+                <option value="'Comic Sans MS', cursive">Comic Sans</option>
+            </select>
+        </div>
+
+        <script
+            src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"
+        ></script>
+
+        <script>
+            $(function () {
+                let tab = $("tab");
+                tab.click(function () {
+                    alert;
+                });
+            });
+        </script>
+
+        <script>
+            // Loading Screen
+            window.addEventListener("load", function () {
+                setTimeout(() => {
+                    document.querySelector(".loader-container").style.display =
+                        "none";
+                }, 2000);
+            });
+
+            // // Tab Functionality
+            function openTab(tabName) {
+                const tabContents =
+                    document.getElementsByClassName("tab-content");
+                const tabButtons = document.getElementsByClassName("tab-btn");
+                const spinner = document.getElementById("tab-spinner");
+
+                for (let content of tabContents) {
+                    content.classList.remove("active");
+                    content.style.display = "none";
+                }
+
+                for (let button of tabButtons) {
+                    button.classList.remove("active");
+                }
+
+                document.getElementById(tabName).classList.add("active");
+                event.currentTarget.classList.add("active");
+
+                spinner.style.display = "flex";
+
+                setTimeout(() => {
+                    // Hide spinner
+                    spinner.style.display = "none";
+
+                    // Show selected tab content
+                    const selectedTab = document.getElementById(tabName);
+                    selectedTab.style.display = "block";
+
+                    // Trigger a reflow before adding the active class for animation
+                    void selectedTab.offsetWidth;
+
+                    // Add active class to fade in the content
+                    selectedTab.classList.add("active");
+
+                    // Update progress if needed
+                    updateProgress();
+                }, 800); // Adjust loading time as needed (800ms)
+            }
+
+            // Theme Toggle
+
+            function toggleTheme() {
+                document.body.classList.toggle("dark-mode");
+                const icon = document.querySelector(".theme-toggle i");
+                icon.classList.toggle("fa-moon");
+                icon.classList.toggle("fa-sun");
+            }
+
+            // Add these functions to your existing JavaScript
+
+            function showBibleVersions(reference) {
+                const modal = document.getElementById("verse-modal");
+                const verseRef = document.getElementById("verse-reference");
+                verseRef.textContent = reference;
+                modal.style.display = "block";
+                document.body.classList.add("modal-open");
+                showVersion(preferredVersion);
+            }
+
+            const bibleVerses = {
+                "Matthew 6:33": {
+                    KJV: "<b>33</b> But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.",
+
+                    NKJV: "<b>33</b> But seek first the kingdom of God and His righteousness, and all these things shall be added to you.",
+
+                    NIV: "<b>33</b> But seek first his kingdom and his righteousness, and all these things will be given to you as well.",
+
+                    ESV: "<b>33</b> But seek first the kingdom of God and his righteousness, and all these things will be added to you.",
+
+                    AMP: "<b>33</b> But first and most importantly seek (aim at, strive after) His kingdom and His righteousness [His way of doing and being right—the attitude and character of God], and all these things will be given to you also.",
+
+                    NLT: "<b>33</b> Seek the Kingdom of God above all else, and live righteously, and he will give you everything you need.",
+                },
+
+                "Revelation 4:11": {
+                    KJV: "<b>11</b> Thou art worthy, O Lord, to receive glory and honour and power: for thou hast created all things, and for thy pleasure they are and were created.",
+                    
+                    NKJV: "<b>11</b> You are worthy, O Lord, To receive glory and honor and power; For You created all things, And by Your will they exist and were created.",
+                    
+                    NIV: "<b>11</b> You are worthy, our Lord and God, to receive glory and honor and power, for you created all things, and by your will they were created and have their being.",
+                    
+                    ESV: "<b>11</b> Worthy are you, our Lord and God, to receive glory and honor and power, for you created all things, and by your will they existed and were created.",
+                    
+                    AMP: "<b>11</b> Worthy are You, our Lord and God, to receive the glory and the honor and the power; for You created all things, and because of Your will they exist, and were created and brought into being.",
+                    
+                    NLT: "<b>11</b> You are worthy, O Lord our God, to receive glory and honor and power. For you created all things, and they exist because you created what you pleased."
+                },
+
+
+                "Matthew 3:7-10": {
+                    KJV: "<b>7</b> But when he saw many of the Pharisees and Sadducees come to his baptism, he said unto them, O generation of vipers, who hath warned you to flee from the wrath to come? <b>8</b> Bring forth therefore fruits meet for repentance: <b>9</b> And think not to say within yourselves, We have Abraham to our father: for I say unto you, that God is able of these stones to raise up children unto Abraham. <b>10</b> And now also the axe is laid unto the root of the trees: therefore every tree which bringeth not forth good fruit is hewn down, and cast into the fire.",
+
+                    NKJV: "<b>7</b> But when he saw many of the Pharisees and Sadducees coming to his baptism, he said to them, “Brood of vipers! Who warned you to flee from the wrath to come? <b>8</b> Therefore bear fruits worthy of repentance, <b>9</b> and do not think to say to yourselves, ‘We have Abraham as our father.’ For I say to you that God is able to raise up children to Abraham from these stones. <b>10</b> And even now the ax is laid to the root of the trees. Therefore every tree which does not bear good fruit is cut down and thrown into the fire.”",
+
+                    NIV: "<b>7</b> But when he saw many of the Pharisees and Sadducees coming to where he was baptizing, he said to them: “You brood of vipers! Who warned you to flee from the coming wrath? <b>8</b> Produce fruit in keeping with repentance. <b>9</b> And do not think you can say to yourselves, ‘We have Abraham as our father.’ I tell you that out of these stones God can raise up children for Abraham. <b>10</b> The ax is already at the root of the trees, and every tree that does not produce good fruit will be cut down and thrown into the fire.”",
+
+                    ESV: "<b>7</b> But when he saw many of the Pharisees and Sadducees coming to his baptism, he said to them, “You brood of vipers! Who warned you to flee from the wrath to come? <b>8</b> Bear fruit in keeping with repentance. <b>9</b> And do not presume to say to yourselves, ‘We have Abraham as our father,’ for I tell you, God is able from these stones to raise up children for Abraham. <b>10</b> Even now the axe is laid to the root of the trees. Every tree therefore that does not bear good fruit is cut down and thrown into the fire.”",
+
+                    AMP: "<b>7</b> But when he saw many of the Pharisees and Sadducees coming for baptism, he said to them, “You brood of vipers, who warned you to flee from the [divine] wrath and judgment to come? <b>8</b> So produce fruit that is consistent with repentance [demonstrating new behavior that proves a change of heart, and a conscious decision to turn away from sin]; <b>9</b> and do not presume to say to yourselves [as a defense], ‘We have Abraham for our father [so our heritage assures us of salvation]’; for I say to you that from these stones God is able to raise up children (descendants) for Abraham. <b>10</b> And already the axe [of God’s judgment] is lying at the root of the trees; therefore every tree that does not bear good fruit is cut down and thrown into the fire.”",
+
+                    NLT: "<b>7</b> But when he saw many Pharisees and Sadducees coming to watch him baptize, he denounced them. “You brood of snakes!” he exclaimed. “Who warned you to flee God’s coming wrath? <b>8</b> Prove by the way you live that you have repented of your sins and turned to God. <b>9</b> Don’t just say to each other, ‘We’re safe, for we are descendants of Abraham.’ That means nothing, for I tell you, God can create children of Abraham from these very stones. <b>10</b> Even now the ax of God’s judgment is poised, ready to sever the roots of the trees. Yes, every tree that does not produce good fruit will be chopped down and thrown into the fire.",
+                },
+                "Matthew 3:1": {
+                    KJV: "<b>1</b> In those days came John the Baptist, preaching in the wilderness of Judaea,",
+                    
+                    NKJV: "<b>1</b> In those days John the Baptist came preaching in the wilderness of Judea,",
+                    
+                    NIV: "<b>1</b> In those days John the Baptist came, preaching in the wilderness of Judea",
+                    
+                    ESV: "<b>1</b> In those days John the Baptist came preaching in the wilderness of Judea,",
+                    
+                    AMP: "<b>1</b> Now in those days John the Baptist appeared, preaching in the Wilderness of Judea [along the western side of the Dead Sea],",
+                    
+                    NLT: "<b>1</b> In those days John the Baptist came to the Judean wilderness and began preaching."
+                },
+                "1 Samuel 16:14": {
+                    KJV: "<b>14</b> But the Spirit of the Lord departed from Saul, and an evil spirit from the Lord troubled him.",
+                    
+                    NKJV: "<b>14</b> But the Spirit of the Lord departed from Saul, and a distressing spirit from the Lord troubled him.",
+                    
+                    NIV: "<b>14</b> Now the Spirit of the Lord had departed from Saul, and an evil spirit from the Lord tormented him.",
+                    
+                    ESV: "<b>14</b> Now the Spirit of the Lord departed from Saul, and a harmful spirit from the Lord tormented him.",
+                    
+                    AMP: "<b>14</b> Now the Spirit of the Lord departed from Saul, and an evil spirit from the Lord tormented and terrified him.",
+                    
+                    NLT: "<b>14</b> Now the Spirit of the Lord had left Saul, and the Lord sent a tormenting spirit that filled him with depression and fear."
+                },
+                "John 15:16": {
+                    KJV: "<b>16</b> Ye have not chosen me, but I have chosen you, and ordained you, that ye should go and bring forth fruit, and that your fruit should remain: that whatsoever ye shall ask of the Father in my name, he may give it you.",
+                    
+                    NKJV: "<b>16</b> You did not choose Me, but I chose you and appointed you that you should go and bear fruit, and that your fruit should remain, that whatever you ask the Father in My name He may give you.",
+                    
+                    NIV: "<b>16</b> You did not choose me, but I chose you and appointed you so that you might go and bear fruit—fruit that will last—and so that whatever you ask in my name the Father will give you.",
+                    
+                    ESV: "<b>16</b> You did not choose me, but I chose you and appointed you that you should go and bear fruit and that your fruit should abide, so that whatever you ask the Father in my name, he may give it to you.",
+                    
+                    AMP: "<b>16</b> You have not chosen Me, but I have chosen you and I have appointed and placed and purposefully planted you, so that you would go and bear fruit and keep on bearing, and that your fruit will remain and be lasting, so that whatever you ask of the Father in My name He may give to you.",
+                    
+                    NLT: "<b>16</b> You didn’t choose me. I chose you. I appointed you to go and produce lasting fruit, so that the Father will give you whatever you ask for, using my name."
+                },
+                "John 3:16": {
+                    KJV: "<b>16</b> For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+                    
+                    NKJV: "<b>16</b> For God so loved the world that He gave His only begotten Son, that whoever believes in Him should not perish but have everlasting life.",
+                    
+                    NIV: "<b>16</b> For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",
+                    
+                    ESV: "<b>16</b> For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but have eternal life.",
+                    
+                    AMP: "<b>16</b> For God so greatly loved and dearly prized the world, that He [even] gave His [One and] only begotten Son, so that whoever believes and trusts in Him [as Savior] shall not perish, but have eternal life.",
+                    
+                    NLT: "<b>16</b> For this is how God loved the world: He gave his one and only Son, so that everyone who believes in him will not perish but have eternal life."
+                },
+
+
+
+                "Proverbs 16:9": {
+                    KJV: "<b>9</b> A man's heart deviseth his way: but the Lord directeth his steps.",
+
+                    NKJV: "<b>9</b> A man’s heart plans his way, But the Lord directs his steps.",
+
+                    NIV: "<b>9</b> In their hearts humans plan their course, but the Lord establishes their steps.",
+
+                    ESV: "<b>9</b> The heart of man plans his way, but the Lord establishes his steps.",
+
+                    AMP: "<b>9</b> A man’s mind plans his way [as he journeys through life], But the Lord directs his steps and establishes them.",
+
+                    NLT: "<b>9</b> We can make our plans, but the Lord determines our steps.",
+                },
+
+                "Proverbs 4:23": {
+                    KJV: "<b>23</b> Keep thy heart with all diligence; for out of it are the issues of life.",
+
+                    NKJV: "<b>23</b> Keep your heart with all diligence, For out of it spring the issues of life.",
+
+                    NIV: "<b>23</b> Above all else, guard your heart, for everything you do flows from it.",
+
+                    ESV: "<b>23</b> Keep your heart with all vigilance, for from it flow the springs of life.",
+
+                    AMP: "<b>23</b> Watch over your heart with all diligence, For from it flow the springs of life.",
+
+                    NLT: "<b>23</b> Guard your heart above all else, for it determines the course of your life.",
+                },
+
+                "Proverbs 14:30": {
+                    KJV: "<b>30</b> A sound heart is the life of the flesh: but envy the rottenness of the bones.",
+
+                    NKJV: "<b>30</b> A sound heart is life to the body, But envy is rottenness to the bones.",
+
+                    NIV: "<b>30</b> A heart at peace gives life to the body, but envy rots the bones.",
+
+                    ESV: "<b>30</b> A tranquil heart gives life to the flesh, but envy makes the bones rot.",
+
+                    AMP: "<b>30</b> A calm and peaceful and tranquil heart is life and health to the body, But passion and envy are like rottenness to the bones.",
+
+                    NLT: "<b>30</b> A peaceful heart leads to a healthy body; jealousy is like cancer in the bones.",
+                },
+
+                "Matthew 3:10": {
+                    KJV: "<b>10</b> And now also the axe is laid unto the root of the trees: therefore every tree which bringeth not forth good fruit is hewn down, and cast into the fire.",
+
+                    NKJV: "<b>10</b> And even now the ax is laid to the root of the trees. Therefore every tree which does not bear good fruit is cut down and thrown into the fire.",
+
+                    NIV: "<b>10</b> The ax is already at the root of the trees, and every tree that does not produce good fruit will be cut down and thrown into the fire.",
+
+                    ESV: "<b>10</b> Even now the axe is laid to the root of the trees. Every tree therefore that does not bear good fruit is cut down and thrown into the fire.",
+
+                    AMP: "<b>10</b> And already the axe [of God’s judgment] is lying at the root of the trees; therefore every tree that does not bear good fruit is cut down and thrown into the fire.",
+
+                    NLT: "<b>10</b> Even now the ax of God’s judgment is poised, ready to sever the roots of the trees. Yes, every tree that does not produce good fruit will be chopped down and thrown into the fire.",
+                },
+
+                "Galatians 6:9": {
+                    KJV: "<b>9</b> And let us not be weary in well doing: for in due season we shall reap, if we faint not.",
+
+                    NKJV: "<b>9</b> And let us not grow weary while doing good, for in due season we shall reap if we do not lose heart.",
+
+                    NIV: "<b>9</b> Let us not become weary in doing good, for at the proper time we will reap a harvest if we do not give up.",
+
+                    ESV: "<b>9</b> And let us not grow weary of doing good, for in due season we will reap, if we do not give up.",
+
+                    AMP: "<b>9</b> Let us not grow weary or become discouraged in doing good, for at the proper time we will reap, if we do not give in.",
+
+                    NLT: "<b>9</b> So let’s not get tired of doing what is good. At just the right time we will reap a harvest of blessing if we don’t give up.",
+                },
+
+                "Matthew 3:6-10": {
+                    KJV: "<b>6</b> And were baptized of him in Jordan, confessing their sins. <b>7</b> But when he saw many of the Pharisees and Sadducees come to his baptism, he said unto them, O generation of vipers, who hath warned you to flee from the wrath to come? <b>8</b> Bring forth therefore fruits meet for repentance: <b>9</b> And think not to say within yourselves, We have Abraham to our father: for I say unto you, that God is able of these stones to raise up children unto Abraham. <b>10</b> And now also the axe is laid unto the root of the trees: therefore every tree which bringeth not forth good fruit is hewn down, and cast into the fire.",
+
+                    NKJV: "<b>6</b> And were baptized by him in the Jordan, confessing their sins. <b>7</b> But when he saw many of the Pharisees and Sadducees coming to his baptism, he said to them, “Brood of vipers! Who warned you to flee from the wrath to come? <b>8</b> Therefore bear fruits worthy of repentance, <b>9</b> and do not think to say to yourselves, ‘We have Abraham as our father.’ For I say to you that God is able to raise up children to Abraham from these stones. <b>10</b> And even now the ax is laid to the root of the trees. Therefore every tree which does not bear good fruit is cut down and thrown into the fire.”",
+
+                    NIV: "<b>6</b> Confessing their sins, they were baptized by him in the Jordan River. <b>7</b> But when he saw many of the Pharisees and Sadducees coming to where he was baptizing, he said to them: “You brood of vipers! Who warned you to flee from the coming wrath? <b>8</b> Produce fruit in keeping with repentance. <b>9</b> And do not think you can say to yourselves, ‘We have Abraham as our father.’ I tell you that out of these stones God can raise up children for Abraham. <b>10</b> The ax is already at the root of the trees, and every tree that does not produce good fruit will be cut down and thrown into the fire.”",
+
+                    ESV: "<b>6</b> and they were baptized by him in the river Jordan, confessing their sins. <b>7</b> But when he saw many of the Pharisees and Sadducees coming to his baptism, he said to them, “You brood of vipers! Who warned you to flee from the wrath to come? <b>8</b> Bear fruit in keeping with repentance. <b>9</b> And do not presume to say to yourselves, ‘We have Abraham as our father,’ for I tell you, God is able from these stones to raise up children for Abraham. <b>10</b> Even now the axe is laid to the root of the trees. Every tree therefore that does not bear good fruit is cut down and thrown into the fire.”",
+
+                    AMP: "<b>6</b> and they were being baptized by him in the Jordan River, as they confessed their sins. <b>7</b> But when he saw many of the Pharisees and Sadducees coming for baptism, he said to them, “You brood of vipers, who warned you to flee from the [divine] wrath and judgment to come? <b>8</b> So produce fruit that is consistent with repentance [demonstrating new behavior that proves a change of heart, and a conscious decision to turn away from sin]; <b>9</b> and do not presume to say to yourselves [as a defense], ‘We have Abraham for our father [so our heritage assures us of salvation]’; for I say to you that from these stones God is able to raise up children (descendants) for Abraham. <b>10</b> And already the axe [of God’s judgment] is swinging toward the root of the trees; therefore every tree that does not bear good fruit is cut down and thrown into the fire.”",
+
+                    NLT: "<b>6</b> And when they confessed their sins, he baptized them in the Jordan River. <b>7</b> But when he saw many Pharisees and Sadducees coming to watch him baptize, he denounced them. “You brood of snakes!” he exclaimed. “Who warned you to flee God’s coming wrath? <b>8</b> Prove by the way you live that you have repented of your sins and turned to God. <b>9</b> Don’t just say to each other, ‘We’re safe, for we are descendants of Abraham.’ That means nothing, for I tell you, God can create children of Abraham from these very stones. <b>10</b> Even now the ax of God’s judgment is poised, ready to sever the roots of the trees. Yes, every tree that does not produce good fruit will be chopped down and thrown into the fire.",
+                },
+
+                "Proverbs 23:7": {
+                    KJV: "<b>7</b> For as he thinketh in his heart, so is he: Eat and drink, saith he to thee; but his heart is not with thee.",
+
+                    NKJV: "<b>7</b> For as he thinks in his heart, so is he. “Eat and drink!” he says to you, But his heart is not with you.",
+
+                    NIV: "<b>7</b> For he is the kind of person who is always thinking about the cost. “Eat and drink,” he says to you, but his heart is not with you.",
+
+                    ESV: "<b>7</b> for he is like one who is inwardly calculating. “Eat and drink!” he says to you, but his heart is not with you.",
+
+                    AMP: "<b>7</b> For as he thinks in his heart, so is he [in behavior—one who manipulates]. He says to you, “Eat and drink,” Yet his heart is not with you [but it is begrudging the cost].",
+
+                    NLT: "<b>7</b> They are always thinking about how much it costs. “Eat and drink,” they say, but they don’t mean it.",
+                },
+                "Matthew 3:9": {
+                    KJV: "<b>9</b> And think not to say within yourselves, We have Abraham to our father: for I say unto you, that God is able of these stones to raise up children unto Abraham.",
+
+                    NKJV: "<b>9</b> and do not think to say to yourselves, ‘We have Abraham as our father.’ For I say to you that God is able to raise up children to Abraham from these stones.",
+
+                    NIV: "<b>9</b> And do not think you can say to yourselves, ‘We have Abraham as our father.’ I tell you that out of these stones God can raise up children for Abraham.",
+
+                    ESV: "<b>9</b> And do not presume to say to yourselves, ‘We have Abraham as our father,’ for I tell you, God is able from these stones to raise up children for Abraham.",
+
+                    AMP: "<b>9</b> and do not presume to say to yourselves [as a defense], ‘We have Abraham for our father [so our heritage assures us of salvation]’; for I say to you that from these stones God is able to raise up children (descendants) for Abraham.",
+
+                    NLT: "<b>9</b> Don’t just say to each other, ‘We’re safe, for we are descendants of Abraham.’ That means nothing, for I tell you, God can create children of Abraham from these very stones.",
+                },
+
+                "John 15:16": {
+                    KJV: "<b>16</b> Ye have not chosen me, but I have chosen you, and ordained you, that ye should go and bring forth fruit, and that your fruit should remain: that whatsoever ye shall ask of the Father in my name, he may give it you.",
+
+                    NKJV: "<b>16</b> You did not choose Me, but I chose you and appointed you that you should go and bear fruit, and that your fruit should remain, that whatever you ask the Father in My name He may give you.",
+
+                    NIV: "<b>16</b> You did not choose me, but I chose you and appointed you so that you might go and bear fruit—fruit that will last—and so that whatever you ask in my name the Father will give you.",
+
+                    ESV: "<b>16</b> You did not choose me, but I chose you and appointed you that you should go and bear fruit and that your fruit should abide, so that whatever you ask the Father in my name, he may give it to you.",
+
+                    AMP: "<b>16</b> You have not chosen Me, but I have chosen you and I have appointed and placed and purposefully planted you, so that you would go and bear fruit and keep on bearing, and that your fruit will remain and be lasting, so that whatever you ask of the Father in My name He may give to you.",
+
+                    NLT: "<b>16</b> You didn’t choose me. I chose you. I appointed you to go and produce lasting fruit, so that the Father will give you whatever you ask for, using my name.",
+                },
+
+                "Acts 4:13-14": {
+                    KJV: "<b>13</b> Now when they saw the boldness of Peter and John, and perceived that they were unlearned and ignorant men, they marvelled; and they took knowledge of them, that they had been with Jesus. <b>14</b> And beholding the man which was healed standing with them, they could say nothing against it.",
+
+                    NKJV: "<b>13</b> Now when they saw the boldness of Peter and John, and perceived that they were uneducated and untrained men, they marveled. And they realized that they had been with Jesus. <b>14</b> And seeing the man who had been healed standing with them, they could say nothing against it.",
+
+                    NIV: "<b>13</b> When they saw the courage of Peter and John and realized that they were unschooled, ordinary men, they were astonished and they took note that these men had been with Jesus. <b>14</b> But since they could see the man who had been healed standing there with them, there was nothing they could say.",
+
+                    ESV: "<b>13</b> Now when they saw the boldness of Peter and John, and perceived that they were uneducated, common men, they were astonished. And they recognized that they had been with Jesus. <b>14</b> But seeing the man who was healed standing beside them, they had nothing to say in opposition.",
+
+                    AMP: "<b>13</b> Now when the men of the Council saw the confidence and boldness of Peter and John, and grasped the fact that they were uneducated and untrained [ordinary] men, they were astounded, and began to recognize that they had been with Jesus. <b>14</b> And seeing the man who had been healed standing there with them, they had nothing to say in reply.",
+
+                    NLT: "<b>13</b> The members of the council were amazed when they saw the boldness of Peter and John, for they could see that they were ordinary men with no special training in the Scriptures. They also recognized them as men who had been with Jesus. <b>14</b> But since they could see the man who had been healed standing right there among them, there was nothing the council could say.",
+                },
+
+                "Matthew 11:25": {
+                    KJV: "<b>25</b> At that time Jesus answered and said, I thank thee, O Father, Lord of heaven and earth, because thou hast hid these things from the wise and prudent, and hast revealed them unto babes.",
+
+                    NKJV: "<b>25</b> At that time Jesus answered and said, “I thank You, Father, Lord of heaven and earth, that You have hidden these things from the wise and prudent and have revealed them to babes.",
+
+                    NIV: "<b>25</b> At that time Jesus said, “I praise you, Father, Lord of heaven and earth, because you have hidden these things from the wise and learned, and revealed them to little children.",
+
+                    ESV: "<b>25</b> At that time Jesus declared, “I thank you, Father, Lord of heaven and earth, that you have hidden these things from the wise and understanding and revealed them to little children;",
+
+                    AMP: "<b>25</b> At that time Jesus said, “I praise You, Father, Lord of heaven and earth [I openly and joyfully acknowledge Your greatness], that You have hidden these things [these spiritual truths] from the wise and intelligent and have revealed them to infants [to new believers, to those seeking God’s will and purpose].",
+
+                    NLT: "<b>25</b> At that time Jesus prayed this prayer: “O Father, Lord of heaven and earth, thank you for hiding these things from those who think themselves wise and clever, and for revealing them to the childlike.",
+                },
+            };
+
+            // Replace the existing showVersion function
+
+            function showVersion(version) {
+                const reference =
+                    document.getElementById("verse-reference").textContent;
+                const verseText = document.getElementById("verse-text");
+
+                // Show loader
+                verseText.innerHTML =
+                    '<div class="verse-loader"><i class="fas fa-spinner fa-2x"></i></div>';
+
+                // Simulate loading time and show verse
+                setTimeout(() => {
+                    if (bibleVerses[reference]) {
+                        verseText.innerHTML = `<p class="verse-text">${bibleVerses[reference][version]}</p>`;
+                        // Add show class after a brief delay to trigger fade-in
+                        setTimeout(() => {
+                            document
+                                .querySelector(".verse-text")
+                                .classList.add("show");
+                        }, 100);
+                    } else {
+                        verseText.innerHTML =
+                            "<p>Verse not found in database.</p>";
+                    }
+
+                    // Update active button
+                    document.querySelectorAll(".version-btn").forEach((btn) => {
+                        btn.classList.remove("active");
+                        if (btn.textContent === version)
+                            btn.classList.add("active");
+                    });
+                }, 500); // Half second loading time
+            }
+
+            // Close modal when clicking the X or outside
+            document.querySelector(".close").onclick = function () {
+                document.getElementById("verse-modal").style.display = "none";
+                document.body.classList.remove("modal-open");
+            };
+
+            window.onclick = function (event) {
+                const modal = document.getElementById("verse-modal");
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                    document.body.classList.remove("modal-open");
+                }
+            };
+
+            function checkQuiz() {
+                const answers = {
+                    q1: "a", // Malachi 3:10
+                    q2: "b", // Time of Melchizedek and Abraham
+                    q3: "a", // No, it predates the Law of Moses
+                    q4: "c", // Christ
+                    q5: "a", // Hebrews 7:6-8
+                    q6: "a", // To support Melchizedek's priesthood
+                };
+
+                let score = 0;
+                let total = Object.keys(answers).length;
+                let resultsHTML = "<h3>📊 Quiz Results</h3><ul>";
+
+                for (let key in answers) {
+                    const selected = document.querySelector(
+                        `input[name="${key}"]:checked`
+                    );
+                    if (selected) {
+                        if (selected.value === answers[key]) {
+                            score++;
+                            resultsHTML += `<li>Question ${key.slice(
+                                1
+                            )}: ✅ Correct</li>`;
+                        } else {
+                            resultsHTML += `<li>Question ${key.slice(
+                                1
+                            )}: ❌ Incorrect</li>`;
+                        }
+                    } else {
+                        resultsHTML += `<li>Question ${key.slice(
+                            1
+                        )}: ⚠️ Not answered</li>`;
+                    }
+                }
+
+                resultsHTML += `</ul>`;
+
+                // Calculate percentage and add appropriate styling
+                const percentage = Math.round((score / total) * 100);
+                let scoreClass = "";
+                let message = "";
+
+                if (percentage >= 80) {
+                    scoreClass = "score-excellent";
+                    message =
+                        "🎉 Excellent work! You have a strong understanding of biblical tithing.";
+                } else if (percentage >= 60) {
+                    scoreClass = "score-good";
+                    message =
+                        "👍 Good job! You have a solid foundation, but consider reviewing some concepts.";
+                } else {
+                    scoreClass = "score-needs-improvement";
+                    message =
+                        "📚 Keep studying! Review the lesson materials to strengthen your understanding.";
+                }
+
+                resultsHTML += `<div class="score-summary ${scoreClass}">
+                            <strong>Your Score: ${score} out of ${total} (${percentage}%)</strong>
+                            <br><br>${message}
+                        </div>`;
+
+                const resultsDiv = document.getElementById("quiz-results");
+                resultsDiv.innerHTML = resultsHTML;
+                resultsDiv.classList.add("show");
+                resultsDiv.scrollIntoView({ behavior: "smooth" });
+            }
+
+            let progress = 0;
+            const totalSections = 5; // Number of tabs
+
+            function updateProgress(increment = true) {
+                if (increment) {
+                    progress = Math.min(100, progress + 100 / totalSections);
+                }
+                const progressBar = document.querySelector(".progress");
+                const progressText = document.querySelector(".progress-text");
+                progressBar.style.width = `${progress}%`;
+                progressText.textContent = `${Math.round(progress)}% Complete`;
+
+                if (progress >= 100) {
+                    showToast(
+                        "Congratulations! You've completed the lesson! 🎉"
+                    );
+                }
+            }
+
+            function showToast(message) {
+                const toast = document.createElement("div");
+                toast.className = "toast";
+                toast.textContent = message;
+                document.body.appendChild(toast);
+
+                // Trigger reflow
+                toast.offsetHeight;
+
+                // Show toast
+                toast.style.opacity = "1";
+
+                // Hide after 3 seconds
+                setTimeout(() => {
+                    toast.style.opacity = "0";
+                    setTimeout(() => toast.remove(), 300);
+                }, 3000);
+            }
+
+            // Add interaction tracking to tab switching
+            const originalOpenTab = openTab;
+            openTab = function (tabName) {
+                originalOpenTab(tabName);
+                updateProgress();
+
+                // Add animation to questions
+                if (tabName === "quiz") {
+                    document.querySelectorAll(".question").forEach((q, i) => {
+                        setTimeout(() => q.classList.add("show"), i * 200);
+                    });
+                }
+            };
+
+            // Save progress to localStorage
+            function saveProgress() {
+                localStorage.setItem("lessonProgress", progress);
+                showToast("Progress saved! 💾");
+            }
+
+            // Load saved progress
+            window.addEventListener("load", () => {
+                const savedProgress = localStorage.getItem("lessonProgress");
+                if (savedProgress) {
+                    progress = parseFloat(savedProgress);
+                    updateProgress(false);
+                }
+            });
+
+            // Share functionality
+            function shareLesson() {
+                if (navigator.share) {
+                    navigator
+                        .share({
+                            title: "Sunday School Lesson",
+                            text: "Check out this lesson on Real Christian Clothing!",
+                            url: window.location.href,
+                        })
+                        .then(() => showToast("Shared successfully! 🙌"))
+                        .catch(() => showToast("Sharing failed"));
+                } else {
+                    showToast("Sharing not supported on this device");
+                }
+            }
+
+            // Scroll to top
+            function scrollToTop() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: "smooth",
+                });
+            }
+
+            // Add to your existing JavaScript
+
+            let preferredVersion =
+                localStorage.getItem("preferredVersion") || "KJV";
+
+            function changeDefaultVersion(version) {
+                preferredVersion = version;
+                localStorage.setItem("preferredVersion", version);
+                showVersion(version);
+                showToast(`Default Bible version changed to ${version}`);
+            }
+
+            // Update the showBibleVersions function
+
+            // Load preferred version on startup
+            window.addEventListener("load", () => {
+                const savedVersion = localStorage.getItem("preferredVersion");
+                if (savedVersion) {
+                    preferredVersion = savedVersion;
+                    document.querySelectorAll(".version-btn").forEach((btn) => {
+                        btn.classList.remove("active");
+                        if (btn.textContent === preferredVersion)
+                            btn.classList.add("active");
+                    });
+                }
+            });
+
+            // Add this to your existing <script> section
+            let currentFontSize =
+                parseInt(localStorage.getItem("preferredFontSize")) || 16;
+
+            function adjustFontSize(delta) {
+                // Adjust font size with limits
+                currentFontSize = Math.min(
+                    Math.max(currentFontSize + delta, 12),
+                    24
+                );
+
+                // Update CSS variable
+                document.documentElement.style.setProperty(
+                    "--font-size",
+                    `${currentFontSize}px`
+                );
+
+                // Update display
+                document.querySelector(
+                    ".font-size"
+                ).textContent = `${currentFontSize}px`;
+
+                // Save to localStorage
+                localStorage.setItem("preferredFontSize", currentFontSize);
+            }
+
+            // Initialize font size on page load
+            window.addEventListener("load", () => {
+                // Set initial font size
+                document.documentElement.style.setProperty(
+                    "--font-size",
+                    `${currentFontSize}px`
+                );
+                document.querySelector(
+                    ".font-size"
+                ).textContent = `${currentFontSize}px`;
+
+                // Add scalable-text class to all text elements
+                document
+                    .querySelectorAll(
+                        "p, h1, h2, h3, h4, h5, h6, li, blockquote, label, button, input, textarea, .tab-btn, .verse-text, .options label"
+                    )
+                    .forEach((el) => el.classList.add("scalable-text"));
+            });
+
+            function changeFont(fontFamily) {
+                document.body.style.fontFamily = fontFamily;
+                // Save preference
+                localStorage.setItem("preferredFont", fontFamily);
+            }
+
+            // Load saved preferences
+            window.addEventListener("load", () => {
+                const savedFontSize = localStorage.getItem("preferredFontSize");
+                if (savedFontSize) {
+                    currentFontSize = parseInt(savedFontSize);
+                    adjustFontSize(0);
+                }
+
+                const savedFont = localStorage.getItem("preferredFont");
+                if (savedFont) {
+                    document.body.style.fontFamily = savedFont;
+                    document.querySelector(".font-family-select").value =
+                        savedFont;
+                }
+            });
+
+            // Add CSS Variable for scaling
+            document.documentElement.style.setProperty(
+                "--content-scale",
+                "100%"
+            );
+
+            // Update content elements to use the scale
+            document
+                .querySelectorAll(
+                    ".tab-content, .memory-verse, .reflection-notes"
+                )
+                .forEach((el) => {
+                    el.classList.add("adjustable-content");
+                    el.style.fontSize =
+                        "calc(1rem * var(--content-scale) / 100)";
+                });
+
+            // Add to your existing <script> section
+            document.addEventListener("DOMContentLoaded", () => {
+                // Love Meter functionality
+                const loveSlider = document.querySelector(".love-slider");
+                const ratingValue = document.querySelector(".rating-value");
+                const ratingFeedback =
+                    document.querySelector(".rating-feedback");
+
+                if (loveSlider) {
+                    loveSlider.addEventListener("input", () => {
+                        const value = loveSlider.value;
+                        ratingValue.textContent = `${value}/10`;
+
+                        // Update feedback based on rating
+                        const feedback =
+                            value >= 8
+                                ? "Excellent! Keep showing God's love!"
+                                : value >= 6
+                                ? "Good effort! There's room to grow."
+                                : "Consider ways to show more love tomorrow.";
+                        ratingFeedback.textContent = feedback;
+                    });
+                }
+
+                // Action Items functionality
+                const addActionBtn = document.querySelector(".add-action-btn");
+                if (addActionBtn) {
+                    addActionBtn.addEventListener("click", () => {
+                        const action = prompt("Enter your custom love action:");
+                        if (action) {
+                            const actionItems =
+                                document.querySelector(".action-items");
+                            const newAction = document.createElement("div");
+                            newAction.className = "action-item";
+                            newAction.innerHTML = `
+                                                                                <input type="checkbox" id="action${Date.now()}">
+                                                                                <label for="action${Date.now()}">${action}</label>
+                                                                            `;
+                            actionItems.insertBefore(newAction, addActionBtn);
+                        }
+                    });
+                }
+
+                // Journal Prompts functionality
+                const prompts = [
+                    "How did you demonstrate God's love today?",
+                    "What challenges did you face in showing love?",
+                    "How can you better express God's love tomorrow?",
+                ];
+                let currentPrompt = 0;
+
+                const updatePrompt = () => {
+                    const promptElement = document.querySelector(".prompt p");
+                    const promptCounter =
+                        document.querySelector(".prompt-counter");
+                    if (promptElement) {
+                        promptElement.textContent = prompts[currentPrompt];
+                        promptCounter.textContent = `${currentPrompt + 1}/${
+                            prompts.length
+                        }`;
+                    }
+                };
+
+                const nextPromptBtn = document.querySelector(".next-prompt");
+                const prevPromptBtn = document.querySelector(".prev-prompt");
+
+                if (nextPromptBtn && prevPromptBtn) {
+                    nextPromptBtn.addEventListener("click", () => {
+                        if (currentPrompt < prompts.length - 1) {
+                            currentPrompt++;
+                            updatePrompt();
+                            prevPromptBtn.disabled = false;
+                            if (currentPrompt === prompts.length - 1) {
+                                nextPromptBtn.disabled = true;
+                            }
+                        }
+                    });
+
+                    prevPromptBtn.addEventListener("click", () => {
+                        if (currentPrompt > 0) {
+                            currentPrompt--;
+                            updatePrompt();
+                            nextPromptBtn.disabled = false;
+                            if (currentPrompt === 0) {
+                                prevPromptBtn.disabled = true;
+                            }
+                        }
+                    });
+                }
+
+                // Commitment functionality
+                const saveCommitmentBtn =
+                    document.querySelector(".save-commitment");
+                const commitmentInput =
+                    document.querySelector(".commitment-input");
+                const commitmentList =
+                    document.querySelector(".commitment-list");
+
+                if (saveCommitmentBtn && commitmentInput && commitmentList) {
+                    // Load saved commitments
+                    const savedCommitments = JSON.parse(
+                        localStorage.getItem("commitments") || "[]"
+                    );
+                    savedCommitments.forEach((commitment) => {
+                        const li = document.createElement("li");
+                        li.textContent = commitment;
+                        commitmentList.appendChild(li);
+                    });
+
+                    saveCommitmentBtn.addEventListener("click", () => {
+                        const commitment = commitmentInput.value.trim();
+                        if (commitment) {
+                            const li = document.createElement("li");
+                            li.textContent = commitment;
+                            commitmentList.appendChild(li);
+
+                            // Save to localStorage
+                            const commitments = JSON.parse(
+                                localStorage.getItem("commitments") || "[]"
+                            );
+                            commitments.push(commitment);
+                            localStorage.setItem(
+                                "commitments",
+                                JSON.stringify(commitments)
+                            );
+
+                            commitmentInput.value = "";
+                            showToast("Commitment saved! 🙏");
+                        }
+                    });
+                }
+            });
+        </script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const trigger = document.getElementById("fruitTrigger");
+                const audio = document.getElementById("fruitSound");
+
+                let hasPlayed = sessionStorage.getItem("fruitSoundPlayed");
+
+                trigger.addEventListener("click", function () {
+                    // Animate
+                    trigger.classList.add("bounce");
+                    setTimeout(() => trigger.classList.remove("bounce"), 300);
+
+                    // Play sound only once per session
+                    if (!hasPlayed && audio) {
+                        audio.currentTime = 0;
+                        audio.play();
+                        sessionStorage.setItem("fruitSoundPlayed", "true");
+                        hasPlayed = true;
+                    }
+                });
+            });
+        </script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
